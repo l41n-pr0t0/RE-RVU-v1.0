@@ -386,7 +386,7 @@ function ClubDetail({ c }: { c: Club }) {
   const slate = <p className="slate-no !text-gold">Sc. 04 · {c.category} · founded <Num>{page.founded}</Num></p>
 
   const sectionNav = (
-    <nav aria-label="On this page" className="sticky top-[var(--head)] z-20 overflow-x-auto border-b border-line bg-ink/95 backdrop-blur no-scrollbar">
+    <nav aria-label="On this page" className="sticky top-[var(--head)] z-20 overflow-x-auto border-b border-line bg-ink/95 no-scrollbar">
       <ul className="flex gap-5 whitespace-nowrap py-3 text-sm md:gap-7">
         {order.map((s) => (
           <li key={s}>

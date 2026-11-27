@@ -455,7 +455,7 @@ html.ink-vt::view-transition-group(root) { animation-duration: var(--ink-duratio
 .grain::after {
   content: "";
   position: fixed;
-  inset: -50%;
+  inset: 0;
   pointer-events: none;
   z-index: 60;
   opacity: 0.05;
@@ -465,16 +465,9 @@ html.ink-vt::view-transition-group(root) { animation-duration: var(--ink-duratio
 
 /* Motion is opt-in: only for people who have not asked for less of it. */
 @media (prefers-reduced-motion: no-preference) {
-  .grain::after { animation: grain 0.9s steps(4) infinite; }
   .skeleton { animation: shimmer 1.4s linear infinite; }
 }
 @keyframes shimmer { to { background-position: -200% 0; } }
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, -3%); }
-  75% { transform: translate(-2%, -1%); }
-}
 
 /* ---------- The stage (every signed-in page, components/Stage.tsx) ----------
    Brand palette only (Brand guidelines March 2026, §11): RV Black is the base,
@@ -535,7 +528,7 @@ html.ink-vt::view-transition-group(root) { animation-duration: var(--ink-duratio
 .stage-bg::after {
   content: "";
   position: absolute;
-  inset: -50%;
+  inset: 0;
   z-index: 5;
   opacity: var(--stage-grain);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -596,7 +589,6 @@ html.ink-vt::view-transition-group(root) { animation-duration: var(--ink-duratio
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stage-bg::after { animation: grain 0.9s steps(4) infinite; }
   .stage-beam--a { animation: beam-a 17s ease-in-out infinite alternate; }
   .stage-beam--b { animation: beam-b 21s ease-in-out infinite alternate; }
   .stage-title { animation: stage-title-in 1.4s var(--ease-dolly) both; }

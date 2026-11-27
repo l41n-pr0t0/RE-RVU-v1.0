@@ -65,7 +65,7 @@ export function Shell({ route, children }: { route: Route; children: ReactNode }
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line-strong bg-ink/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line-strong bg-ink/95">
         <div className="wrap flex h-[var(--head-inner)] items-center gap-3 md:gap-4 lg:gap-8">
           <a href={href('home')} aria-label="RVU Connect, today" className="flex shrink-0 items-center gap-3">
             <Logo />
@@ -188,7 +188,7 @@ function YouMenu({ route }: { route: Route }) {
 /** Phone tab bar: the same five sections as the desktop bar. You lives on the monogram up top. */
 function MobileTabs({ route }: { route: Route }) {
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-ink/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-line-strong bg-ink/95 pb-[env(safe-area-inset-bottom)] lg:hidden">
       <ul className="flex">
         {NAV.map((t) => {
           const active = route.name === t.key

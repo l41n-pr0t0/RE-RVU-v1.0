@@ -402,7 +402,7 @@ function Caption({ item, place, now }: { item: Featured; place: Place; now: Date
   return (
     <motion.aside
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 border-t border-line-strong bg-ink/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:inset-x-auto md:right-8 md:bottom-8 md:w-[23rem] md:border md:pb-0"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-20 border-t border-line-strong bg-ink/95 pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:right-8 md:bottom-8 md:w-[23rem] md:border md:pb-0"
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={reduce ? undefined : { opacity: 0, y: 8 }}

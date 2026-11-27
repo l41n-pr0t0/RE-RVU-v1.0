@@ -154,7 +154,8 @@ export default function CampusStage({ focus, paused, onReady }: Props) {
       attributionControl: false,
       fadeDuration: 0,
       pixelRatio: Math.min(window.devicePixelRatio || 1, 1.25),
-      canvasContextAttributes: { antialias: true, powerPreference: 'low-power' },
+      // MSAA on a map that redraws every orbit frame is the single biggest GPU cost on the landing page.
+      canvasContextAttributes: { antialias: false, powerPreference: 'low-power' },
     })
     mapRef.current = map
 

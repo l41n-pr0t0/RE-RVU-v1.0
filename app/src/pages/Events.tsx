@@ -403,7 +403,7 @@ function Calendar({ events, past, now }: { events: CampusEvent[]; past: CampusEv
       </div>
 
       {/* Date strip: sticky, one column per day, like a sale calendar */}
-      <div className="sticky top-[var(--head)] z-20 mt-5 -mx-[clamp(1rem,0.6rem+2vw,2.5rem)] border-y border-line bg-ink/95 px-[clamp(1rem,0.6rem+2vw,2.5rem)] backdrop-blur">
+      <div className="sticky top-[var(--head)] z-20 mt-5 -mx-[clamp(1rem,0.6rem+2vw,2.5rem)] border-y border-line bg-ink/95 px-[clamp(1rem,0.6rem+2vw,2.5rem)]">
         <ol className="no-scrollbar grid auto-cols-[minmax(3.6rem,1fr)] grid-flow-col overflow-x-auto">
           {strip.map((d) => {
             const k = d.toDateString()
