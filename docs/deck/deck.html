@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>RVU Connect, Reimagined · Solution Deck · RE:RVU v1.0 Track 01</title>
+<style>
+@font-face{font-family:Cantarell;src:url(../../app/node_modules/@fontsource/cantarell/files/cantarell-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Cantarell;src:url(../../app/node_modules/@fontsource/cantarell/files/cantarell-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cantarell;src:url(../../app/node_modules/@fontsource/cantarell/files/cantarell-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:Playfair;src:url(../../app/node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Playfair;src:url(../../app/node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:Playfair;src:url(../../app/node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Montserrat;src:url(../../app/node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Montserrat;src:url(../../app/node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Montserrat;src:url(../../app/node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2);font-weight:600}
+
+@page{size:A4;margin:0}
+:root{--ink:#000;--slate:#233039;--teal:#004854;--gold:#D7AC54;--gold-t:#85631f;--gold2:#C29650;--rule:#d9d6cf;--mute:#5b6064;--paper:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Cantarell,sans-serif;color:#111;font-size:9.6pt;line-height:1.45;background:#888}
+.page{width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;padding:15mm 16mm 18mm;page-break-after:always;display:flex;flex-direction:column}
+@media screen{.page{margin:10mm auto;box-shadow:0 2px 12px #0004}}
+
+/* running header (after the organiser's layout) */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #111;padding-bottom:3mm}
+.wm{font-family:Playfair;font-size:17pt;letter-spacing:-.01em;line-height:1}
+.wm i{color:var(--gold-t)}
+.lab{font-family:Montserrat;font-weight:500;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase}
+.tex{font-family:Montserrat;font-size:5pt;line-height:1.05;color:#9aa0a4;white-space:pre;overflow:hidden;height:9mm;margin-top:1.5mm;letter-spacing:.05em}
+.ft{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;color:var(--mute)}
+.ft .n{font-family:Montserrat;font-weight:600;color:#111;font-size:7pt}
+
+/* section opener */
+.sec{display:grid;grid-template-columns:22mm 1fr;align-items:baseline;margin-top:6mm}
+.sec .no{font-family:Montserrat;font-weight:500;font-size:10pt;color:var(--gold-t)}
+.sec h1{font-family:Cantarell;font-weight:400;font-size:21pt;letter-spacing:-.005em;text-transform:uppercase;line-height:1.1}
+/* signature: the Gold Line, eight ticks, one per required section */
+.gl{position:relative;height:6mm;margin:3mm 0 5mm}
+.gl:before{content:"";position:absolute;left:0;right:0;top:2.5mm;height:1px;background:var(--gold)}
+.gl span{position:absolute;top:1.5mm;width:1px;height:2.2mm;background:var(--gold)}
+.gl span.on{width:2.4mm;height:2.4mm;top:1.4mm;margin-left:-1.2mm;background:var(--gold);border-radius:50%;box-shadow:0 0 0 1.2mm #d7ac5433}
+.gl b{position:absolute;top:4.4mm;font-family:Montserrat;font-weight:500;font-size:5.6pt;letter-spacing:.12em;color:var(--gold-t);transform:translateX(-50%)}
+.lead{font-family:Playfair;font-size:15pt;line-height:1.25;margin-bottom:4mm;max-width:165mm}
+.lead em{color:var(--gold-t)}
+p+p{margin-top:2.2mm}
+.prose{max-width:150mm}
+.chip{display:inline-block;background:#111;color:#fff;padding:1mm 2mm .8mm;font-family:Montserrat;font-weight:500;font-size:6pt;letter-spacing:.14em;text-transform:uppercase}
+.chip.gold{background:var(--gold);color:#000}
+.chip.teal{background:var(--teal);color:#fff}
+.mk{display:flex;gap:2mm;align-items:center;margin:5mm 0 2.5mm}
+.mk:before{content:"";width:2mm;height:2mm;background:var(--gold)}
+.call{border-left:2px solid var(--gold);padding:1mm 0 1mm 4mm;margin-top:5mm;font-size:10.5pt;max-width:160mm}
+.call.big{font-family:Playfair;font-size:13pt;line-height:1.3}
+.num{font-family:Montserrat;font-variant-numeric:tabular-nums}
+h3{font-family:Cantarell;font-weight:700;font-size:10.5pt;margin-bottom:1mm}
+h2{font-family:Playfair;font-weight:400;font-size:15pt;margin:5mm 0 2mm}
+
+/* boxes */
+.grid{display:grid;gap:3mm}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.box{border:1px solid #111;padding:3.5mm 4mm}
+.box .k{font-family:Montserrat;font-weight:500;font-size:7pt;color:var(--gold-t);margin-bottom:1.5mm;letter-spacing:.06em}
+.box p{font-size:8.8pt;color:#222}
+.box .tag{margin-top:2mm;font-family:Montserrat;font-size:6.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+/* tables: horizontal rules only */
+table{width:100%;border-collapse:collapse;font-size:8.6pt}
+th{font-family:Montserrat;font-weight:500;font-size:6.2pt;letter-spacing:.13em;text-transform:uppercase;text-align:left;padding:1.6mm 2mm 1.6mm 0;border-bottom:1px solid #111;color:#111}
+td{padding:2mm 3mm 2mm 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.id{font-family:Montserrat;font-weight:500;color:var(--gold-t);width:9mm}
+td.sev{font-family:Montserrat;font-weight:600;width:8mm}
+td b{font-weight:700}
+
+/* figures */
+figure{margin-top:4mm}
+figure img{display:block;width:100%;border:1px solid #111}
+figcaption{margin-top:1.6mm;font-size:7.6pt;color:var(--mute)}
+figcaption b{font-family:Montserrat;font-weight:600;color:#111;font-size:6.8pt;letter-spacing:.1em;margin-right:1.5mm}
+.panel{height:42mm;background-size:cover;background-position:center;margin-top:auto}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.phones img{width:100%;height:78mm;object-fit:cover;object-position:top;border:1px solid #111}
+
+/* cover */
+.cover{background:#fff;padding:0}
+.cover .asc{position:absolute;inset:0;font-family:Montserrat;font-size:6.2pt;line-height:1.1;color:#111;white-space:pre;overflow:hidden;letter-spacing:.08em}
+.card{position:absolute;left:14mm;right:14mm;top:16mm;bottom:22mm;background:#fff;border:1px solid #111;display:flex;flex-direction:column}
+.card .in{padding:12mm 12mm 0}
+.card h1{font-family:Playfair;font-weight:400;font-size:40pt;line-height:1;letter-spacing:-.015em;margin-top:13mm}
+.card h1 em{color:var(--gold-t)}
+.card .sub{font-family:Cantarell;font-size:15pt;margin-top:4mm;text-transform:uppercase;color:var(--gold-t);letter-spacing:.01em}
+.card .tl{font-size:12pt;margin-top:6mm;max-width:130mm}
+.meta{margin-top:7mm;width:100%}
+.meta td{border-bottom:1px solid var(--rule);padding:2mm 0;font-size:9pt}
+.meta td:first-child{width:38mm;font-family:Montserrat;font-weight:500;font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase}
+.card .shot{margin-top:auto;height:68mm;background:url(img/landing.jpg) center 30%/cover;border-top:1px solid #111}
+.cfoot{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;background:#fff;padding:1mm 2mm}
+a{color:inherit;text-decoration:none}
+.link{display:inline-block;background:var(--ink);color:var(--gold);font-family:Montserrat;font-weight:500;font-size:9pt;padding:2.5mm 4mm;letter-spacing:.02em}
+
+/* toc */
+.toc{width:100%;margin-top:4mm}
+.toc td{padding:2.3mm 0;font-size:9pt;text-transform:uppercase;letter-spacing:.02em}
+.toc td:first-child{width:14mm;font-family:Montserrat;color:var(--gold-t);font-size:7.5pt}
+.toc td:last-child{text-align:right;font-family:Montserrat;font-size:7.5pt;width:10mm}
+
+/* journey */
+.jr{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:8mm 1fr;padding:1.9mm 0;border-bottom:1px solid var(--rule);font-size:8.7pt}
+.steps li:before{content:counter(s,decimal-leading-zero);font-family:Montserrat;font-weight:500;font-size:7pt;color:var(--mute);padding-top:.3mm}
+.after .steps li:before{color:var(--gold-t)}
+.steps li.x{color:#7a1f12}
+.steps li.x:before{color:#7a1f12}
+.jh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #111;padding-bottom:1.5mm}
+.jh .num{font-size:20pt;font-weight:500}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 6mm 1fr 6mm 1fr;align-items:stretch;margin-top:3mm}
+.arch .ar{align-self:center;text-align:center;font-family:Montserrat;color:var(--gold-t)}
+.arch .box ul{list-style:none;font-size:8.2pt}
+.arch .box li{padding:.7mm 0;border-top:1px solid var(--rule)}
+.arch .box li:first-child{border-top:0}
+.dark{background:var(--slate);color:#f2ede3;border-color:var(--slate)}
+.dark .k{color:var(--gold)}
+.dark li{border-color:#ffffff22!important}
+
+/* closing */
+.close .card{bottom:22mm}
+.close h1{font-size:30pt;text-transform:uppercase;font-family:Cantarell;letter-spacing:-.01em}
+.close .shot{background:url(img/g3.jpg) center/cover;height:95mm;display:flex;align-items:flex-end;padding:8mm 12mm}
+.close .shot .lab{color:#f2ede3;font-size:8pt}
+</style>
+</head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page cover">
+  <div class="asc" data-asc="cover"></div>
+  <div class="card">
+    <div class="in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="wm" style="font-size:22pt">RVU Connect</div>
+        <span class="chip">RE:RVU v1.0 · Track 01</span>
+      </div>
+      <h1>RVU Connect,<br><em>reimagined.</em></h1>
+      <div class="sub">Solution deck</div>
+      <p class="tl">Everything a student needs this week, in the order they need it. The features were already there. We rebuilt the journeys between them.</p>
+      <table class="meta">
+        <tr><td>Track</td><td>01 · RVU Connect Innovation</td></tr>
+        <tr><td>Prototype</td><td class="num">re-rvu-v1-0.re-rvu-01.workers.dev</td></tr>
+        <tr><td>Access</td><td>Public link, no login. Choose “Look around first”.</td></tr>
+        <tr><td>Submitted</td><td class="num">30 November 2026</td></tr>
+      </table>
+    </div>
+    <div class="shot"></div>
+  </div>
+  <div class="cfoot"><span class="lab">RE:RVU v1.0</span><span class="lab">Solution deck</span></div>
+</section>
+
+<!-- 02 CONTENTS + BLUF -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <span class="lab" style="margin-top:6mm;color:var(--gold-t)">In one paragraph</span>
+  <p class="lead" style="margin-top:2mm">RVU Connect already has events, clubs, projects and notices. What it lacks is order. A student who opens it today meets a sign-in wall, a role picker that comes back on every reload, a dashboard that opens on <span class="num">“0 live events”</span>, and empty states written for developers. We kept the same features and rebuilt every journey around one question: <em>what do I need to know this week?</em></p>
+  <p class="prose">The prototype is a working web app in the RV University brand. It runs on mock data so every journey can be tested end to end, and it opens without an account. Each change in it traces back to a finding from our audit of the live site on <span class="num">19 November 2026</span>.</p>
+  <div style="margin-top:5mm"><a class="link" href="https://re-rvu-v1-0.re-rvu-01.workers.dev">https://re-rvu-v1-0.re-rvu-01.workers.dev</a></div>
+  <p style="margin-top:2mm;font-size:8.4pt;color:var(--mute)">Open it, choose “Look around first”, and you land on Today. Ctrl K (or /) searches everything.</p>
+
+  <span class="lab" style="margin-top:9mm">Contents</span>
+  <table class="toc">
+    <tr><td>01.</td><td>Problem statement</td><td>03</td></tr>
+    <tr><td>02.</td><td>Target users</td><td>04</td></tr>
+    <tr><td>03.</td><td>Problem context</td><td>05</td></tr>
+    <tr><td>04.</td><td>Proposed solution</td><td>06</td></tr>
+    <tr><td>05.</td><td>Key features</td><td>07</td></tr>
+    <tr><td>06.</td><td>User journey</td><td>09</td></tr>
+    <tr><td>07.</td><td>Implementation approach</td><td>10</td></tr>
+    <tr><td>08.</td><td>Expected impact</td><td>11</td></tr>
+    <tr><td>—</td><td>Team and credits</td><td>12</td></tr>
+  </table>
+  <div class="panel" style="background-image:url(img/g1.jpg)"></div>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">02</span></footer>
+</section>
+
+<!-- 03 PROBLEM STATEMENT -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">01.</span><h1>Problem statement</h1></div>
+  <div class="gl" data-gl="1"></div>
+  <p class="lead">Students open RVU Connect to find out what is on. The first screens tell them to sign in twice, then tell them <em>nothing is happening</em>.</p>
+  <div class="prose">
+    <p>We audited the live site at rvu-connect.vercel.app on 19 November 2026, signed in with a real student Google account on desktop. Our target area is the whole student path: landing, onboarding, the dashboard, Events, and the empty states in between. We chose the whole path because the friction is in the hand-offs between screens, not inside any single one.</p>
+  </div>
+  <span class="mk lab">Current state, as we found it</span>
+  <table>
+    <tr><th>Screen</th><th>What happens today</th></tr>
+    <tr><td><b>Landing</b></td><td>One screen: a headline, “Continue with Google”, and four tiles reading “Live events from Firestore” and “Published notices only”. Nothing shows what is on campus.</td></tr>
+    <tr><td><b>Onboarding</b></td><td>A role picker (Student / Club core / School representative), then a “Basic information” step. After choosing Student, reloading any route shows the role picker again.</td></tr>
+    <tr><td><b>Dashboard</b></td><td>Opens on stat boxes reading <span class="num">0</span> live events and <span class="num">0</span> updates, under a ticker advertising “AI Build Night” and “Club Recruitment”.</td></tr>
+    <tr><td><b>Events</b></td><td>Three dropdowns: Type, Club (<span class="num">26</span> names in one list) and Date. No search, no category filter, one club at a time. Past events disappear.</td></tr>
+    <tr><td><b>Brand</b></td><td>Bebas Neue, Syne, Syne Mono and Instrument Serif instead of Cantarell, Playfair Display and Montserrat. Gold is <span class="num">#D0A863</span>, not <span class="num">#D7AC54</span>, and the gold logo sits on near-white cream.</td></tr>
+  </table>
+  <div class="call big">The problem is not missing features. It is that a student cannot get from opening the app to “I know what I am doing on Thursday” without hitting a wall.</div>
+  <div class="panel" style="background-image:url(img/g2.jpg);height:38mm"></div>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">03</span></footer>
+</section>
+
+<!-- 04 TARGET USERS -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">02.</span><h1>Target users</h1></div>
+  <div class="gl" data-gl="2"></div>
+  <p class="lead">Four groups use RVU Connect. The first-year student pays the most for every wall, because they do not yet know <em>which club or office to look for</em>.</p>
+  <div class="grid g2">
+    <div class="box"><div class="k">PRIMARY · 01</div><h3>First-year student</h3><p>Needs to learn what exists on campus before committing to anything. Today they hit sign-in before seeing a single event, and a 26-name club dropdown assumes they already know club names.</p><div class="tag">Gains: browse without an account · category chips · one-screen setup</div></div>
+    <div class="box"><div class="k">PRIMARY · 02</div><h3>Returning student</h3><p>Opens the app between classes to check what is on and whether a deadline is close. Today the dashboard leads with zeros and notices sit apart from events.</p><div class="tag">Gains: Today screen · due-soon notices · reminders and calendar export</div></div>
+    <div class="box"><div class="k">SECONDARY · 03</div><h3>Club core team</h3><p>Publishes events and recruits members. Needs seat counts, a waitlist and a fast way to check people in at the door, and a club page that shows its history.</p><div class="tag">Gains: host tools · QR check-in · waitlist · past events on the club page</div></div>
+    <div class="box"><div class="k">SECONDARY · 04</div><h3>Office of Student Affairs and the Brand Team</h3><p>Own the platform and the identity. Need notices that students actually read and a product that follows the March 2026 brand book.</p><div class="tag">Gains: unread and action-needed notices · brand-compliant type, colour and logo use</div></div>
+  </div>
+  <p class="prose" style="margin-top:6mm">We wrote for students first because they are the only group that has to use the product every week. Club teams and offices benefit when students actually show up, so their tools are judged by the same test: does a student end up at the event or reading the notice?</p>
+  <div class="panel" style="background-image:url(img/g2.jpg);height:36mm"></div>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">04</span></footer>
+</section>
+
+<!-- 05 PROBLEM CONTEXT -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">03.</span><h1>Problem context</h1></div>
+  <div class="gl" data-gl="3"></div>
+  <p class="lead">Ten findings, four of them blocking. Each one costs either <em>trust</em> in the first few seconds or a <em>step</em> in a journey students repeat weekly.</p>
+  <table>
+    <tr><th>#</th><th>Sev.</th><th>Finding on the live site</th><th>Why it matters</th></tr>
+    <tr><td class="id">F1</td><td class="sev">H</td><td>Brand fonts not used; four other display faces instead</td><td>Breaks the brand book and muddies hierarchy</td></tr>
+    <tr><td class="id">F2</td><td class="sev">H</td><td>Off-palette gold; gold logo on near-white</td><td>A use the brand book prohibits; low contrast</td></tr>
+    <tr><td class="id">F3</td><td class="sev">M</td><td>Landing asks for sign-in before showing anything</td><td>A new student sees no value before handing over an account</td></tr>
+    <tr><td class="id">F4</td><td class="sev">H</td><td>Onboarding choice is not remembered on reload</td><td>Every deep link starts with a modal; setup repeats</td></tr>
+    <tr><td class="id">F5</td><td class="sev">H</td><td>Dashboard leads with zeros under a ticker promising events</td><td>The first glance contradicts itself and loses trust</td></tr>
+    <tr><td class="id">F6</td><td class="sev">M</td><td>Empty states mention “Firestore”</td><td>Dead ends with jargon and no next action</td></tr>
+    <tr><td class="id">F7</td><td class="sev">M</td><td>“Personalized” uses interests the student never picked</td><td>Recommendations cannot be understood or changed; US spelling</td></tr>
+    <tr><td class="id">F8</td><td class="sev">M</td><td>Events filter is a 26-option club dropdown, no search</td><td>Finding “something for me this week” means scanning names</td></tr>
+    <tr><td class="id">F9</td><td class="sev">L</td><td>Events disappear after their date</td><td>Students cannot judge a club by what it has done</td></tr>
+    <tr><td class="id">F10</td><td class="sev">L</td><td>Search sits in the header, away from content</td><td>No single way to jump to an event, club or notice</td></tr>
+  </table>
+  <p style="font-size:7.6pt;color:var(--mute);margin-top:2mm">Severity: H blocks a journey, M causes friction, L is polish. Format follows the Product Exploration Guide. Full write-up in docs/FINDINGS.md.</p>
+  <p class="prose" style="margin-top:5mm">These matter beyond inconvenience. A campus platform only works if students return to it weekly, and the habit forms in the first visit. F3, F4 and F5 together mean the first visit ends with a sign-in, two modals and an empty dashboard. A student whose first visit ends there has no reason to open it again, so the Office of Student Affairs loses the channel it built, and club events stay half-empty while the details sit unseen in the system.</p>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">05</span></footer>
+</section>
+
+<!-- 06 PROPOSED SOLUTION -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">04.</span><h1>Proposed solution</h1></div>
+  <div class="gl" data-gl="4"></div>
+  <p class="lead">Same features, new order. Every screen answers <em>what do I need to know this week</em>, and nothing asks for an account until the student wants to act.</p>
+  <div class="grid g3">
+    <div class="box"><div class="k">JOB 01</div><h3>Find</h3><p>Today shows the next event, the notices due soon and the week on one timeline. Events and clubs filter by category, not by names you must already know.</p></div>
+    <div class="box"><div class="k">JOB 02</div><h3>Join</h3><p>Register, waitlist, follow a club or apply to a project team from the same sheet. Profile links are entered once and attached when needed.</p></div>
+    <div class="box"><div class="k">JOB 03</div><h3>Never miss</h3><p>Notices with a deadline sit on top until read. Reminders, Google Calendar and .ics export are one tap from any event.</p></div>
+  </div>
+  <figure>
+    <img src="img/home.jpg" alt="Today screen of the prototype">
+    <figcaption><b>FIG. 01</b>Today replaces a dashboard of zeros: the next event with seats left, the two notices due in four and five days, then the week.</figcaption>
+  </figure>
+  <span class="mk lab">What we deliberately did not add</span>
+  <p class="prose">We built a People directory and a campus map page during the week, then removed both: neither fixed a finding, and both added navigation. Notices moved behind the bell on phones for the same reason. The guide’s first principle is to improve before expanding, and we held ourselves to it.</p>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">06</span></footer>
+</section>
+
+<!-- 07 KEY FEATURES -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">05.</span><h1>Key features</h1></div>
+  <div class="gl" data-gl="5"></div>
+  <p class="lead">Eight changes, each tied to a finding. None of them is a new product area.</p>
+  <div class="grid g2">
+    <div class="box"><div class="k">01 · F3</div><h3>Landing that shows the week</h3><p>“What’s on at RVU this week” with live counts and the event on now. “Look around first” opens the app without an account.</p></div>
+    <div class="box"><div class="k">02 · F4, F7</div><h3>One-screen setup, remembered</h3><p>Name, school and year are read from the rvu.edu.in email. Interests are picked once and saved; deep links never reopen it.</p></div>
+    <div class="box"><div class="k">03 · F5</div><h3>Today</h3><p>Next event with seats left, notices due soon with “Mark as done”, and the week as a timeline. Empty sections hide.</p></div>
+    <div class="box"><div class="k">04 · F8, F9</div><h3>Events you can filter</h3><p>Search, category chips, “Open to register” and “Mine”, removable in one tap. Upcoming and Past are both kept.</p></div>
+    <div class="box"><div class="k">05 · F8</div><h3>Clubs by area</h3><p>26 clubs grouped into seven areas, from Technology to Media, with a “Recruiting now” filter and a page per club.</p></div>
+    <div class="box"><div class="k">06 · F10</div><h3>Search everything</h3><p>Ctrl K or / opens one palette across events, clubs, projects and notices, fully keyboard driven.</p></div>
+    <div class="box"><div class="k">07 · F6</div><h3>Honest empty states</h3><p>Every empty view gives a plain reason and one action, such as “No events match. Clear filters”.</p></div>
+    <div class="box"><div class="k">08 · F1, F2</div><h3>Brand-correct, light and dark</h3><p>Cantarell, Playfair Display and Montserrat only. Brand gold. The gold logo sits on black in both themes.</p></div>
+  </div>
+  <p class="prose" style="margin-top:5mm">Club core teams also get host tools: an event editor, seat limits with an automatic waitlist, and QR check-in at the door with a typed-code fallback. These make the student-facing features truthful, because seat counts and “filling fast” labels come from the same data.</p>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">07</span></footer>
+</section>
+
+<!-- 08 FEATURES IN SCREENS -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <span class="chip" style="margin-top:6mm;align-self:flex-start">Key features · in the prototype</span>
+  <div class="grid g2" style="margin-top:1mm">
+    <figure><img src="img/events.jpg" alt="Events"><figcaption><b>FIG. 02</b>Events opens on what is happening now, with date, venue and seats left before any click.</figcaption></figure>
+    <figure><img src="img/clubs.jpg" alt="Clubs"><figcaption><b>FIG. 03</b>Clubs filter by area and “Recruiting now” instead of a 26-name dropdown.</figcaption></figure>
+    <figure><img src="img/notices.jpg" alt="Notices"><figcaption><b>FIG. 04</b>Notices with a deadline carry “Action needed” and stay on top until read.</figcaption></figure>
+    <figure><img src="img/projects.jpg" alt="Projects"><figcaption><b>FIG. 05</b>Projects show which teams are looking for people, matched to the student’s skills.</figcaption></figure>
+  </div>
+  <span class="mk lab">On a phone, 390 px wide</span>
+  <div class="phones">
+    <img src="img/m-landing.jpg" alt="Landing on phone"><img src="img/m-events.jpg" alt="Events on phone"><img src="img/m-clubs.jpg" alt="Clubs on phone">
+  </div>
+  <p style="font-size:7.6pt;color:var(--mute);margin-top:2mm"><b class="num" style="color:#111;font-size:6.8pt;letter-spacing:.1em">FIG. 06</b>&nbsp; A five-tab bottom bar within thumb reach; dialogs open as bottom sheets. Tested from iPhone SE to 1920 × 1080 with no horizontal overflow.</p>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">08</span></footer>
+</section>
+
+<!-- 09 USER JOURNEY -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">06.</span><h1>User journey</h1></div>
+  <div class="gl" data-gl="6"></div>
+  <p class="lead">A first-year wants something to do this week and to be reminded of it. Today that ends at an empty dashboard. In the prototype it ends <em>registered, with a reminder set</em>.</p>
+  <div class="jr">
+    <div>
+      <div class="jh"><span class="lab">Live site, 19 November 2026</span><span class="num">7+</span></div>
+      <ol class="steps">
+        <li>Open the landing page; no events visible</li>
+        <li>Continue with Google</li>
+        <li>Pick a role in a modal</li>
+        <li>Fill “Basic information”</li>
+        <li class="x">Dashboard: 0 live events, 0 updates</li>
+        <li>Open Events; pick Type, a club from 26, a date</li>
+        <li class="x">Reload or follow a link: role picker again</li>
+      </ol>
+      <p style="font-size:8pt;color:var(--mute);margin-top:2mm">Ends without finding an event. Red steps are dead ends.</p>
+    </div>
+    <div class="after">
+      <div class="jh"><span class="lab">Prototype</span><span class="num" style="color:var(--gold-t)">5</span></div>
+      <ol class="steps">
+        <li>Open the landing page; see “8 this week” and the event on now</li>
+        <li>Look around first, straight onto Today</li>
+        <li>Tap the next event, or open Events and tap a category chip</li>
+        <li>Sign in with the rvu.edu.in email; name, school and year fill themselves</li>
+        <li>Register, set a reminder, add to Google Calendar</li>
+      </ol>
+      <p style="font-size:8pt;color:var(--mute);margin-top:2mm">Ends registered. The setup is saved; links and reloads land where they point.</p>
+    </div>
+  </div>
+  <h2>Joining a club follows the same shape</h2>
+  <p class="prose">Clubs → filter by area or “Recruiting now” → open the club page, which shows past events as evidence of activity → Follow, or Ask to join. The club’s form asks only for what fits its category, and the GitHub, LinkedIn or portfolio links saved in the profile attach themselves. A club team sees the request in its host tools and the student gets a notification when it is answered.</p>
+  <div class="panel" style="background-image:url(img/g1.jpg);height:30mm"></div>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">09</span></footer>
+</section>
+
+<!-- 10 IMPLEMENTATION -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">07.</span><h1>Implementation approach</h1></div>
+  <div class="gl" data-gl="7"></div>
+  <p class="lead">The prototype is the production front end minus a data layer. Swapping mock data for the Firestore collections RVU Connect <em>already uses</em> is the main remaining work.</p>
+  <div class="arch">
+    <div class="box"><div class="k">TODAY · PROTOTYPE</div><ul><li>React + TypeScript, built with Vite</li><li>Tailwind CSS tokens from the brand book</li><li>Typed mock data in one module</li><li>State in localStorage</li><li>Static hosting on Cloudflare Workers</li></ul></div>
+    <div class="ar">→</div>
+    <div class="box"><div class="k">SWAP</div><ul><li>Mock module → Firestore reads</li><li>localStorage → per-user documents</li><li>Email sign-in → Google, restricted to rvu.edu.in</li><li>Club roles → verified by Student Affairs</li></ul></div>
+    <div class="ar">→</div>
+    <div class="box dark"><div class="k">PRODUCTION</div><ul><li>Existing RVU Connect hosting</li><li>Firestore rules per role</li><li>Push and email for reminders</li><li>Analytics on the four journeys</li></ul></div>
+  </div>
+  <span class="mk lab">Rollout, smallest change first</span>
+  <table>
+    <tr><th>Phase</th><th>Change</th><th>Fixes</th><th>Effort</th></tr>
+    <tr><td class="id">1</td><td>Brand tokens and fonts; logo on dark plate</td><td class="num">F1 F2</td><td>CSS only</td></tr>
+    <tr><td class="id">2</td><td>Persist onboarding on first save; hash routes that survive reloads</td><td class="num">F4</td><td>One component</td></tr>
+    <tr><td class="id">3</td><td>Today screen and plain-language empty states</td><td class="num">F5 F6 F7</td><td>Front end, existing data</td></tr>
+    <tr><td class="id">4</td><td>Events and Clubs filters, search palette, past events</td><td class="num">F8 F9 F10</td><td>Front end plus one query</td></tr>
+    <tr><td class="id">5</td><td>Public landing with live counts; host tools and QR check-in</td><td class="num">F3</td><td>New read-only endpoint</td></tr>
+  </table>
+  <p class="prose" style="margin-top:5mm">The data model is already written as TypeScript types (events, clubs, projects, notices, join requests), so each type maps to one collection. Requirements are modest: the existing Firebase project, a rvu.edu.in domain restriction on Google sign-in, and a Student Affairs owner who approves club core roles. Motion respects reduced-motion settings, the WebGL hero loads lazily and pauses off-screen, and every dialog is a native, keyboard-accessible <span class="num">&lt;dialog&gt;</span>.</p>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">10</span></footer>
+</section>
+
+<!-- 11 IMPACT -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">08.</span><h1>Expected impact</h1></div>
+  <div class="gl" data-gl="8"></div>
+  <p class="lead">What we can count already, and what a pilot should measure. We have not invented percentages: <em>the numbers below are counted from the two products</em>.</p>
+  <table>
+    <tr><th>Measure</th><th>Live site</th><th>Prototype</th></tr>
+    <tr><td>Screens before seeing any event</td><td class="num">4 (landing, sign-in, role, details)</td><td class="num">0 (shown on landing)</td></tr>
+    <tr><td>Onboarding steps</td><td class="num">2, repeated on reload</td><td class="num">1, once</td></tr>
+    <tr><td>Steps to register for an event this week</td><td class="num">Not reachable: feed empty</td><td class="num">5</td></tr>
+    <tr><td>Ways to narrow events</td><td class="num">3 dropdowns, 1 club at a time</td><td class="num">Search + 4 kinds of chip</td></tr>
+    <tr><td>Empty states naming “Firestore”</td><td class="num">2 found</td><td class="num">0</td></tr>
+    <tr><td>Off-brand typefaces</td><td class="num">4</td><td class="num">0</td></tr>
+    <tr><td>Gold logo on a light background</td><td>Yes</td><td>Never</td></tr>
+  </table>
+  <span class="mk lab">What a four-week pilot should measure</span>
+  <div class="grid g2">
+    <div class="box"><div class="k">STUDENTS</div><p>Time from first open to first registration. Share of new sign-ins that finish setup. Students returning in a second week.</p></div>
+    <div class="box"><div class="k">CLUBS</div><p>Registrations per event against seats. Check-ins against registrations. Join requests answered within three days.</p></div>
+    <div class="box"><div class="k">STUDENT AFFAIRS</div><p>Share of action-needed notices read before their deadline.</p></div>
+    <div class="box"><div class="k">QUALITY</div><p>Searches that end with no result, as a list of what students looked for and could not find.</p></div>
+  </div>
+  <div class="call big">If students can see this week on the first screen, they have a reason to come back next week. That habit is the whole product.</div>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">11</span></footer>
+</section>
+
+<!-- 12 TEAM + CREDITS -->
+<section class="page">
+  <header class="hd"><div class="wm">RVU Connect <i>reimagined</i></div><span class="lab">RE:RVU v1.0 · Track 01 · Solution deck</span></header>
+  <div class="tex" data-asc="band"></div>
+  <div class="sec"><span class="no">—</span><h1>Team and credits</h1></div>
+  <div class="gl"></div>
+  <p class="lead">Who did what, and what we built on.</p>
+  <table>
+    <tr><th>Member</th><th>Contribution</th></tr>
+    <tr><td><b>Harshul Kala</b></td><td>Team lead. Brief and journal; brand-compliance pass (dark theme, fonts, logo); Events, Clubs, Projects and host tools; club theme system; navigation and mobile wayfinding; performance work; Cloudflare deployment; solution deck.</td></tr>
+    <tr><td><b>Wired-Navi0x17</b></td><td>Live-site audit and findings; app scaffold, routing and brand font loading; ink-bleed theme switch; the call-sheet rework of every page; WebGL landing hero; email sign-in and profile links; mobile tab bar and device testing.</td></tr>
+    <tr><td><b>Bhavya Garg</b></td><td>Stage page names, combined with the campus plan and page motifs.</td></tr>
+  </table>
+  <span class="mk lab">Third-party work, acknowledged</span>
+  <table>
+    <tr><th>What</th><th>Licence</th></tr>
+    <tr><td>React, Vite, TypeScript, Tailwind CSS, Framer Motion</td><td>MIT / Apache-2.0</td></tr>
+    <tr><td>GSAP and @gsap/react (Flip, ScrollTrigger, SplitText)</td><td>GSAP Standard Licence</td></tr>
+    <tr><td>three.js; fluted-glass technique after Miro Leon Bucher’s CodePen, code our own</td><td>MIT; technique credit</td></tr>
+    <tr><td>MapLibre GL JS; map data © OpenStreetMap contributors</td><td>BSD-3-Clause; ODbL 1.0</td></tr>
+    <tr><td>Cantarell, Playfair Display, Montserrat via @fontsource</td><td>SIL OFL 1.1</td></tr>
+    <tr><td>qrcode</td><td>MIT</td></tr>
+    <tr><td>RV University logo, as served by the live RVU Connect site, unaltered</td><td>RV University brand</td></tr>
+  </table>
+  <p class="prose" style="margin-top:5mm">AI tools (Claude) helped with the audit write-up, code and this deck, as the handbook permits. Every member can explain the problem, the design decisions and how the prototype works.</p>
+  <footer class="ft"><span class="lab">RVU Connect, reimagined · RV University</span><span class="n">12</span></footer>
+</section>
+
+<!-- 13 CLOSE -->
+<section class="page cover close">
+  <div class="asc" data-asc="cover"></div>
+  <div class="card">
+    <div class="in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="wm" style="font-size:22pt">RVU Connect</div>
+        <span class="chip">RE:RVU v1.0</span>
+      </div>
+      <h1 style="margin-top:14mm">Try it this week.</h1>
+      <p class="tl">Open the link, choose “Look around first”, and see what is on at RV University. Then press Ctrl K and search for anything.</p>
+      <div style="margin-top:7mm"><a class="link" href="https://re-rvu-v1-0.re-rvu-01.workers.dev">https://re-rvu-v1-0.re-rvu-01.workers.dev</a></div>
+      <p class="tl" style="color:var(--gold-t);font-size:10.5pt;margin-top:6mm">Improve before expanding. Solve real problems. Demonstrate, don’t just describe.</p>
+    </div>
+    <div class="shot"><span class="lab">RE:RVU v1.0 — Build what comes next.</span></div>
+  </div>
+  <div class="cfoot"><span class="lab">Track 01 · RVU Connect Innovation</span><span class="lab">RV University</span></div>
+</section>
+
+<script>
+// Seeded texture, after the organiser's ASCII bands.
+let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647
+const CH = ' -+x=#'
+function band(cols, rows, dens) {
+  let out = ''
+  for (let y = 0; y < rows; y++) {
+    let line = ''
+    for (let x = 0; x < cols; x++) { const v = r() * dens(x / cols, y / rows); line += CH[Math.min(5, Math.floor(v * 6))] }
+    out += line + '\n'
+  }
+  return out
+}
+document.querySelectorAll('[data-asc=band]').forEach(el => el.textContent = band(150, 8, (x) => (Math.sin(x * 9 + r()) > .2 ? .95 : .35)))
+document.querySelectorAll('[data-asc=cover]').forEach(el => el.textContent = band(190, 140, (x, y) => { const e = Math.min(x, 1 - x, y, 1 - y); return e < .08 ? 1.1 : e < .14 ? .7 : .45 }))
+// Signature: the Gold Line, eight ticks, the current section marked.
+document.querySelectorAll('.gl').forEach(el => {
+  const on = +el.dataset.gl || 0
+  for (let i = 1; i <= 8; i++) {
+    const t = document.createElement('span'); const left = ((i - .5) / 8 * 100) + '%'
+    t.style.left = left; if (i === on) { t.className = 'on'; const b = document.createElement('b'); b.textContent = String(i).padStart(2, '0') + ' / 08'; b.style.left = left; el.append(b) }
+    el.append(t)
+  }
+})
+</script>
+</body>
+</html>
