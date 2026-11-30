@@ -11,7 +11,7 @@ import { useQuery, useStore } from '../lib/store'
 /**
  * Sc. 03: Events.
  * 1. Spotlight: the events about to happen, one at a time, drawn in the host club's own theme.
- * 2. Shelves: starting soon, and the ones filling fastest.
+ * 2. Shelf: starting soon.
  * 3. The calendar: every event under its date, with a date strip to jump along.
  */
 
@@ -63,7 +63,6 @@ export default function Events({ id }: { id?: string }) {
   }, [events, now])
 
   const soon = events.filter((e) => daysFrom(e.start, now) <= 3).slice(0, 10)
-  const filling = [...events].filter((e) => e.registrationOpen).sort((a, b) => b.registered / b.seats - a.registered / a.seats).slice(0, 5)
 
   return (
     <div className="pb-16">
@@ -86,15 +85,6 @@ export default function Events({ id }: { id?: string }) {
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {filling.length > 0 && (
-        <section aria-labelledby="filling" className="mt-14">
-          <ShelfTitle id="filling" title="Filling fast" note="By seats taken" />
-          <ol className="grid gap-x-8 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
-            {filling.map((e, i) => <Ranked key={e.id} e={e} rank={i + 1} wide={i === 0} />)}
-          </ol>
         </section>
       )}
 
@@ -277,33 +267,6 @@ function Capsule({ e, now }: { e: CampusEvent; now: Date }) {
         </div>
       </div>
     </article>
-  )
-}
-
-function Ranked({ e, rank, wide }: { e: CampusEvent; rank: number; wide: boolean }) {
-  const openEvent = useOpenEvent()
-  const h = useHostLook()(e)
-  const pct = Math.round((e.registered / e.seats) * 100)
-  return (
-    <li className={`group relative grid grid-cols-[3.5rem_4.5rem_minmax(0,1fr)] items-center gap-4 border-b border-line py-4 ${wide ? 'xl:row-span-2 xl:grid-cols-[4.5rem_minmax(0,1fr)] xl:items-end xl:border-b-0' : ''}`}>
-      <span className={`num leading-none text-transparent [-webkit-text-stroke:1px_var(--color-line-strong)] group-hover:[-webkit-text-stroke:1px_var(--color-gold)] ${wide ? 'text-7xl xl:text-[7rem]' : 'text-6xl'}`}>{rank}</span>
-      <ClubCover club={{ name: h.name, mono: h.mono, category: h.category }} look={h.look} size="mini" className={wide ? 'aspect-square xl:hidden' : 'aspect-square'}>
-        <span className="club-display grid h-full place-items-center text-2xl text-paper">{h.mono}</span>
-      </ClubCover>
-      <div className="min-w-0">
-        {wide && (
-          <ClubCover club={{ name: h.name, mono: h.mono, category: h.category }} look={h.look} className="mb-4 hidden aspect-[16/9] xl:block" />
-        )}
-        <h3 className={`leading-snug ${wide ? 'text-xl md:text-2xl' : 'text-lg'}`}>
-          <button type="button" className="hover-gold text-left after:absolute after:inset-0 after:content-['']" onClick={() => openEvent(e.id)}>{e.title}</button>
-        </h3>
-        <p className="mt-1 truncate text-xs text-mute">{relativeDay(e.start)} · <Num>{time(e.start)}</Num> · {e.hostName}</p>
-        <p className="mt-2 flex items-center gap-3 text-xs">
-          <span className="h-1 flex-1 bg-line"><span className="block h-full bg-gold" style={{ width: `${Math.min(100, pct)}%` }} /></span>
-          <Num className={pct >= 90 ? 'text-gold' : 'text-mute'}>{pct}%</Num>
-        </p>
-      </div>
-    </li>
   )
 }
 
